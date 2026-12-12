@@ -31,7 +31,7 @@
       <div class="kx-records">
         {% for project in catalog.projects %}
         <article data-project="{{ project.id | escape }}" class="kx-record" id="record-{{ project.id | escape }}" aria-labelledby="name-{{ project.id | escape }}">
-          <div class="kx-record-meta">{{ project.kind | escape }}</div>
+          <div class="kx-record-meta"><span>{{ project.kind | escape }}</span><a href="{{ project.repository | escape }}" aria-label="{{ project.name | escape }} on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
           <h3 id="name-{{ project.id | escape }}">{{ project.name | escape }}</h3>
           <nav class="kx-views" aria-label="{{ project.name | escape }} views">
             <a class="kx-view" data-view="chain" href="#chain-{{ project.id | escape }}">Kamae chain</a>

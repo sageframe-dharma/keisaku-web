@@ -134,6 +134,10 @@
   border-top: 1px solid var(--kx-line);
 }
 .kx-record-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
   margin-bottom: 0.4rem;
   color: var(--kx-accent);
 }

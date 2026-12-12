@@ -7,7 +7,7 @@ permalink: index.html
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#133e46">
-  <meta name="description" content="Keisaku reads a project’s files to show where work stands. Explore six public projects and follow each record back to its sources.">
+  <meta name="description" content="Keisaku reads Git history and session handoffs across projects so a solo developer or small team can resume work and keep a portfolio current.">
   <title>Keisaku — The state of a body of work</title>
   <link rel="icon" type="image/png" href="./assets/mark.png">
   <link rel="stylesheet" href="./assets/site.css">
@@ -29,9 +29,9 @@ permalink: index.html
   <div class="hero-copy">
     <p class="location"><a href="https://sageframe.net">Sageframe</a><span aria-hidden="true">/</span>Project notes</p>
     <h1 id="title">Keisaku<span class="kanji" lang="ja">警策</span></h1>
-    <p class="hero-lead">Project status, read from the work itself.</p>
-    <p class="hero-body">Keisaku gathers the history and session notes from your projects into one place. You can see which work needs attention and pick up where you left off.</p>
-    <div class="hero-actions"><a class="primary" href="#explorer">Explore a Kamae chain <span aria-hidden="true">↓</span></a><a class="text-action" href="#overview">How it works <span aria-hidden="true">↓</span></a></div>
+    <p class="hero-lead">Where work stands across all your projects.</p>
+    <p class="hero-body">Andrew Todd Marcus built Keisaku because finding the next project that needed his attention meant opening repositories one by one. Keisaku brings Git history and session handoffs into one view, so a solo developer or small team can see what changed, which decisions are waiting, and where to pick up work they set aside.</p>
+    <div class="hero-actions"><a class="primary" href="#explorer">Explore a Kamae chain <span aria-hidden="true">↓</span></a><a class="text-action" href="https://github.com/sageframe-dharma/keisaku-web">Demo source on GitHub <span aria-hidden="true">↗</span></a></div>
   </div>
   <figure class="hero-plate">
     <img src="./assets/plates.png" width="660" height="415" alt="An exploded drawing of a README, a Git history, and a session handoff stacked in register.">
@@ -40,20 +40,19 @@ permalink: index.html
 </div>
 </section>
 
-<div class="explorer-band"><div class="wrap">{% include "explorer.njk" %}</div></div>
-
-<section class="wrap overview" id="overview" aria-labelledby="why-title">
-  <div>
-    <p class="eyebrow">Overview</p>
-    <h2 id="why-title">Picking up the work</h2>
+<section class="wrap overview" id="overview" aria-label="How Keisaku fits into the work">
+  <div class="prose">
+    <h2>Working with multiple agents</h2>
+    <p>When one agent builds a feature and another reviews it, a multi-agent harness coordinates their sessions. Under the <a href="https://github.com/sageframe-no-kaji/ho-system">Ho System</a>, the developer’s plan and the agents’ findings stay in the project’s files. Keisaku reads those handoffs across projects. You or a new agent can return a month later and see why a change is still waiting for a decision.</p>
   </div>
   <div class="prose">
-    <p>A commit can tell you what changed. To find out why you stopped, you may need the notes from your last session. Across several projects, deciding what to open next means piecing those records back together.</p>
-    <p>Andrew Todd Marcus built Keisaku after trying to keep a separate project board up to date. Closing a session already produces the handoff Keisaku needs. If the project changes on a later date, Keisaku flags that handoff for another look.</p>
-    <details class="build-note"><summary>How Keisaku builds a record</summary><p>Keisaku reads dependencies from the package manifest and change dates from Git. It saves those facts in a file called <code>.keisaku.json</code> in each repository. When Keisaku assembles the dashboard, it reads the latest handoff separately. A file watcher can rebuild the view when a handoff changes.</p></details>
+    <h2>Keeping a portfolio current</h2>
+    <p>Keisaku gathers project descriptions, dates, and links for a portfolio from the same repositories. Change a description in its project and Keisaku picks it up on the next refresh. Sageframe uses that catalog to build its <a href="https://sageframe.net">public map of the work</a>.</p>
+    <details class="build-note"><summary>How Keisaku builds a record</summary><p>Keisaku reads dependencies from the package manifest and change dates from Git. It saves those facts in a file called <code>.keisaku.json</code> in each repository. When Keisaku assembles the dashboard, it reads the latest handoff separately. A file watcher can rebuild the view when a handoff changes.</p><p><a href="https://github.com/sageframe-no-kaji/keisaku">Keisaku engine on GitHub (private repository)</a></p></details>
   </div>
 </section>
 
+<div class="explorer-band"><div class="wrap">{% include "explorer.njk" %}</div></div>
 
 <section class="wrap views" id="views" aria-labelledby="screen-title">
   <div class="section-top">
