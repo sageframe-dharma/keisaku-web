@@ -1,0 +1,44 @@
+---
+pagination:
+  data: readerPages
+  size: 1
+  alias: pageDoc
+permalink: "documents/{{ pageDoc.project.id }}/{{ pageDoc.doc.id }}.html"
+eleventyExcludeFromCollections: true
+---
+{% set project = pageDoc.project %}
+{% set doc = pageDoc.doc %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ doc.label | escape }} · {{ doc.title | escape }} · {{ project.name | escape }}</title>
+  <link rel="stylesheet" href="../../assets/document.css">
+  {% if doc.excerpt %}<script defer src="../../assets/vendor/markdown-it.min.js"></script>
+  <script defer src="../../assets/full-document.js"></script>{% endif %}
+</head>
+<body>
+<main class="reader">
+  <header>
+    <p class="folio">{{ project.name | escape }} <span>/</span> {{ doc.label | escape }}</p>
+    <h1>{{ doc.title | escape }}</h1>
+    <p class="origin">{% if doc.excerpt %}Source excerpt{% else %}Full document{% endif %}{% if doc.status %} · {{ doc.status | escape }}{% endif %}</p>
+    {% if doc.excerpt %}
+    <div class="reading-options" hidden>
+      <button type="button" aria-controls="full-text" aria-expanded="false"
+        data-raw="https://raw.githubusercontent.com/{{ project.repository | replace('https://github.com/', '') | escape }}/{{ project.revision | escape }}/{{ doc.path | escape }}"
+        data-original="{{ doc.source | escape }}">Read full document</button>
+      <span class="feedback" role="status"></span>
+    </div>
+    {% endif %}
+  </header>
+  <div class="document-body" id="snapshot">{{ doc.body | documentHtml(pageDoc, chains[project.id]) | safe }}</div>
+  {% if doc.excerpt %}<div id="full-text" class="document-body" hidden></div>{% endif %}
+  <footer>
+    <a href="{{ doc.source | escape }}" target="_blank" rel="noopener noreferrer">Original on GitHub ↗</a>
+    <a href="../../index.html#read-{{ project.id | escape }}--{{ doc.id | escape }}" target="_top">Open in the explorer</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,7 +1,7 @@
 <section class="kx" id="explorer" aria-labelledby="explorer-title">
   <div class="kx-intro">
     <h2 id="explorer-title">Project explorer</h2>
-    <p>Choose a project to see what its public files say about the work. Each record links to the revision it came from.</p>
+    <p>Follow a project from its original idea to its build plan. Choose K5 to read an individual ho, the Ho System’s term for a bounded step of work.</p>
   </div>
   <div class="kx-instrument">
     <div class="kx-bar">
@@ -30,9 +30,16 @@
       </div>
       <div class="kx-records">
         {% for project in catalog.projects %}
-        <article class="kx-record" id="record-{{ project.id | escape }}" aria-labelledby="name-{{ project.id | escape }}">
+        <article data-project="{{ project.id | escape }}" class="kx-record" id="record-{{ project.id | escape }}" aria-labelledby="name-{{ project.id | escape }}">
           <div class="kx-record-meta">{{ project.kind | escape }}</div>
           <h3 id="name-{{ project.id | escape }}">{{ project.name | escape }}</h3>
+          <nav class="kx-views" aria-label="{{ project.name | escape }} views">
+            <a class="kx-view" data-view="chain" href="#chain-{{ project.id | escape }}">Kamae chain</a>
+            <a class="kx-view" data-view="summary" href="#fields-{{ project.id | escape }}">Project record</a>
+          </nav>
+          {% set chain = chains[project.id] %}
+          {% include "chain.njk" %}
+          <div class="kx-summary" id="fields-{{ project.id | escape }}">
           <p class="kx-description">{{ project.description | escape }}</p>
           <dl class="kx-facts">
             {% if project.language %}
@@ -72,6 +79,7 @@
               {% endfor %}
             </ul>
           </details>
+          </div>
         </article>
         {% endfor %}
       </div>

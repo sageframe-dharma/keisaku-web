@@ -1,0 +1,74 @@
+{% set stages = [
+  {slot:1, name:"Seed"}, {slot:2, name:"System design"}, {slot:3, name:"README"},
+  {slot:4, name:"Ho overview"}, {slot:5, name:"Ho documents"}, {slot:6, name:"State Memory"}
+] %}
+{% set documents = chain.documents | default([], true) %}
+{% set bySlot = documents | groupby("slot") %}
+<div class="kx-chain" id="chain-{{ project.id | escape }}">
+  <ol class="kx-stages" aria-label="Kamae stages">
+    {% for stage in stages %}
+    {% set group = bySlot[stage.slot] %}
+    <li>
+      {% if group | length %}
+      <a class="kx-stage" data-slot="{{ stage.slot }}" href="./documents/{{ project.id | escape }}/{{ group[0].id | escape }}.html">
+        <span class="kx-stage-code">K{{ stage.slot }}</span>
+        <span>{{ stage.name }}</span>
+        {% if group | length > 1 %}<small>{{ group | length }} documents</small>{% endif %}
+      </a>
+      {% else %}
+      <span class="kx-stage kx-missing">
+        <span class="kx-stage-code">K{{ stage.slot }}</span>
+        <span>{{ stage.name }}</span>
+        <small>Not in snapshot</small>
+      </span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% if documents | length %}
+  <div class="kx-reader-controls">
+    {% for stage in stages %}
+    {% set group = bySlot[stage.slot] %}
+    {% if group | length %}
+    <div class="kx-doc-choice" hidden>
+      <label for="pick-{{ project.id | escape }}-{{ stage.slot }}">
+        {% if stage.slot == 5 %}Ho document{% elif stage.slot == 2 %}Design document{% else %}{{ stage.name }} document{% endif %}
+      </label>
+      <select id="pick-{{ project.id | escape }}-{{ stage.slot }}" data-slot="{{ stage.slot }}">
+        {% for doc in group %}
+        <option value="{{ doc.id | escape }}" data-title="{{ doc.title | escape }}" data-label="{{ doc.label | escape }}" data-file="./documents/{{ project.id | escape }}/{{ doc.id | escape }}.html" data-source="{{ doc.source | escape }}">{{ doc.label | escape }} · {{ doc.title | escape }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    {% endif %}
+    {% endfor %}
+    <div class="kx-reader" hidden>
+      <div class="kx-reader-bar">
+        <span class="kx-reading"></span>
+        <div class="kx-reader-links">
+          <a class="kx-full" target="_blank" rel="noopener noreferrer">Open reader<span aria-hidden="true"> ↗</span></a>
+          <a class="kx-original" target="_blank" rel="noopener noreferrer">Original on GitHub<span aria-hidden="true"> ↗</span></a>
+        </div>
+      </div>
+      <div class="kx-page"></div>
+    </div>
+  </div>
+  {% if chain.note %}<p class="kx-chain-note">{{ chain.note | escape }}</p>{% endif %}
+  {% if chain.planned | length %}
+  <details class="kx-planned">
+    <summary>Overview entries without a Ho document ({{ chain.planned | length }})</summary>
+    <ul>{% for entry in chain.planned %}<li>{{ entry.label | escape }} · {{ entry.title | escape }}</li>{% endfor %}</ul>
+  </details>
+  {% endif %}
+  <details class="kx-plain-docs">
+    <summary>Document index ({{ documents | length }})</summary>
+    <ul>
+      {% for doc in documents %}
+      <li><a id="read-{{ project.id | escape }}--{{ doc.id | escape }}" href="./documents/{{ project.id | escape }}/{{ doc.id | escape }}.html">{{ doc.label | escape }} · {{ doc.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% else %}
+  <p class="kx-empty">This snapshot contains no Kamae or Ho documents for {{ project.name | escape }}.</p>
+  {% endif %}
+</div>

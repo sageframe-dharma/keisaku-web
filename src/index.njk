@@ -31,7 +31,7 @@ permalink: index.html
     <h1 id="title">Keisaku<span class="kanji" lang="ja">警策</span></h1>
     <p class="hero-lead">Project status, read from the work itself.</p>
     <p class="hero-body">Keisaku gathers the history and session notes from your projects into one place. You can see which work needs attention and pick up where you left off.</p>
-    <div class="hero-actions"><a class="primary" href="#explorer">Explore the projects <span aria-hidden="true">↓</span></a><a class="text-action" href="#overview">How it works <span aria-hidden="true">↓</span></a></div>
+    <div class="hero-actions"><a class="primary" href="#explorer">Explore a Kamae chain <span aria-hidden="true">↓</span></a><a class="text-action" href="#overview">How it works <span aria-hidden="true">↓</span></a></div>
   </div>
   <figure class="hero-plate">
     <img src="./assets/plates.png" width="660" height="415" alt="An exploded drawing of a README, a Git history, and a session handoff stacked in register.">
@@ -39,6 +39,8 @@ permalink: index.html
   </figure>
 </div>
 </section>
+
+<div class="explorer-band"><div class="wrap">{% include "explorer.njk" %}</div></div>
 
 <section class="wrap overview" id="overview" aria-labelledby="why-title">
   <div>
@@ -52,7 +54,6 @@ permalink: index.html
   </div>
 </section>
 
-<div class="explorer-band"><div class="wrap">{% include "explorer.njk" %}</div></div>
 
 <section class="wrap views" id="views" aria-labelledby="screen-title">
   <div class="section-top">

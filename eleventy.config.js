@@ -1,8 +1,30 @@
 import { readFileSync } from "node:fs";
 
+import { renderDocument } from "./reader.js";
+
+function readData(name) {
+  return JSON.parse(readFileSync(`data/${name}.json`, "utf8"));
+}
+
 export default function (config) {
-  config.addGlobalData("catalog", () => JSON.parse(readFileSync("data/projects.json", "utf8")));
+  config.addWatchTarget("data/");
+  config.addFilter("documentHtml", renderDocument);
+  config.addGlobalData("chains", () => readData("chains"));
+  config.addGlobalData("readerPages", () => {
+    const chains = readData("chains");
+    return readData("projects").projects.flatMap((project) => {
+      const chain = chains[project.id];
+      return chain.documents.map((doc) => ({ project, doc }));
+    });
+  });
+  config.addGlobalData("catalog", () => readData("projects"));
   config.addPassthroughCopy({ "src/assets": "assets" });
+  config.addPassthroughCopy({
+    "node_modules/markdown-it/dist/markdown-it.min.js": "assets/vendor/markdown-it.min.js",
+  });
+  config.addPassthroughCopy({
+    "node_modules/markdown-it/LICENSE": "assets/vendor/markdown-it-LICENSE.txt",
+  });
   for (const family of ["stix-two-text", "dm-sans", "ibm-plex-mono"]) {
     const root = `node_modules/@fontsource/${family}`;
     for (const style of family === "dm-sans"

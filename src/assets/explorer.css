@@ -260,6 +260,9 @@
   outline-offset: -3px;
 }
 @media (max-width: 48rem) {
+  .kx {
+    padding-block-start: 2rem;
+  }
   .kx-intro {
     grid-template-columns: 1fr;
   }
@@ -313,4 +316,194 @@
   .kx-record {
     break-inside: avoid;
   }
+}
+
+.kx-views {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 1rem 0 1.1rem;
+  border-bottom: 1px solid var(--kx-line);
+  gap: 0.35rem;
+}
+.kx-views .kx-view {
+  margin-bottom: -1px;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 3px solid transparent;
+  color: var(--kx-mute);
+  font: 600 0.95rem / 1.35 var(--sans);
+  text-decoration: none;
+}
+.kx-views .kx-view:hover {
+  background: #f1f2e9;
+}
+.kx-views .kx-view[aria-current] {
+  border-bottom-color: var(--kx-accent);
+  color: var(--kx-ink);
+}
+.kx-stages {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: 0.35rem;
+}
+.kx-stages li {
+  margin: 0;
+  padding: 0;
+}
+.kx-stages .kx-stage {
+  display: flex;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 4.3rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.18rem;
+  padding: 0.6rem 0.52rem;
+  border: 1px solid #bacac1;
+  background: #edf2e9;
+  color: var(--kx-ink);
+  font: 600 0.78rem / 1.28 var(--sans);
+  text-decoration: none;
+}
+.kx-stage-code {
+  font: 500 0.75rem / 1.25 var(--mono);
+}
+.kx-stage small {
+  color: var(--kx-mute);
+  font: 400 0.7rem / 1.25 var(--sans);
+}
+.kx-stages a:hover {
+  border-color: var(--kx-accent);
+}
+.kx-stages .kx-stage[aria-current] {
+  background: #194a53;
+  border-color: #194a53;
+  color: #fffef5;
+}
+.kx-stage[aria-current] small {
+  color: #e3f1e9;
+}
+.kx-stages .kx-missing {
+  background: transparent;
+  border: 1px dashed var(--kx-line);
+  color: var(--kx-mute);
+}
+.kx-chain-note,
+.kx-empty {
+  margin: 0.8rem 0;
+  color: var(--kx-mute);
+  font: 400 0.92rem / 1.5 var(--sans);
+}
+.kx-doc-choice:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.75rem 0;
+  gap: 0.45rem 0.8rem;
+}
+.kx-doc-choice label {
+  color: var(--kx-mute);
+  font: 500 0.8rem / 1.4 var(--sans);
+}
+.kx-doc-choice select {
+  flex: 1 1 14rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--kx-line);
+  border-radius: 2px;
+  padding: 0.35rem 0.55rem;
+  background: var(--kx-paper);
+  color: var(--kx-ink);
+  font: 500 0.92rem / 1.35 var(--sans);
+  text-overflow: ellipsis;
+}
+.kx-reader {
+  margin-top: 0.85rem;
+  border: 1px solid var(--kx-line);
+  background: #fffdf8;
+}
+.kx-reader-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--kx-line);
+  background: #f3f3e9;
+  gap: 0.35rem 0.75rem;
+}
+.kx-reading {
+  font: 500 0.77rem / 1.35 var(--mono);
+  color: var(--kx-mute);
+}
+.kx-reader-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+}
+.kx-full,
+.kx-original {
+  font: 500 0.83rem / 1.5 var(--sans);
+}
+.kx-page iframe {
+  display: block;
+  width: 100%;
+  height: clamp(22rem, 62vh, 42rem);
+  border: 0;
+}
+.kx-plain-docs,
+.kx-planned {
+  margin: 1rem 0;
+}
+.kx-plain-docs summary,
+.kx-planned summary {
+  cursor: pointer;
+  color: var(--kx-accent);
+}
+.kx-plain-docs ul,
+.kx-planned ul {
+  padding-left: 1.25rem;
+}
+.kx-plain-docs li + li,
+.kx-planned li + li {
+  margin-top: 0.5rem;
+}
+.kx-ready .kx-plain-docs {
+  display: none;
+}
+
+@media (max-width: 66rem) {
+  .kx-stages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .kx-stages .kx-stage {
+    min-height: 3.75rem;
+  }
+}
+@media (max-width: 48rem) {
+  .kx-reader-bar {
+    padding: 0.6rem;
+  }
+  .kx-doc-choice select {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 32rem) {
+  .kx-record:has(.kx-chain:not([hidden])) {
+    padding: 1rem 0.75rem;
+  }
+  .kx-stages .kx-stage {
+    padding: 0.5rem 0.4rem;
+  }
+  .kx-views .kx-view {
+    padding-inline: 0.55rem;
+  }
+}
+
+.kx-planned {
+  font: 400 0.91rem / 1.5 var(--sans);
 }
