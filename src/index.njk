@@ -1,0 +1,86 @@
+---
+permalink: index.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#133e46">
+  <meta name="description" content="Keisaku reads a project’s files to show where work stands. Explore six public projects and follow each record back to its sources.">
+  <title>Keisaku — The state of a body of work</title>
+  <link rel="icon" type="image/png" href="./assets/mark.png">
+  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/explorer.css">
+  <script src="./assets/explorer.js" defer></script>
+  <script src="./assets/site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#overview">Skip to content</a>
+<header class="masthead"><div class="wrap mast-inner">
+  <a class="wordmark" href="#top" aria-label="Keisaku home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Keisaku</a>
+  <nav aria-label="Page sections"><a href="#overview">Overview</a><a href="#views">Dashboard</a><a href="#ho-system">Ho System</a></nav>
+  <a class="nav-demo" href="#explorer">Project explorer <span aria-hidden="true">↘</span></a>
+</div></header>
+
+<main>
+<section class="hero" aria-labelledby="title">
+<div class="wrap hero-inner">
+  <div class="hero-copy">
+    <p class="location"><a href="https://sageframe.net">Sageframe</a><span aria-hidden="true">/</span>Project notes</p>
+    <h1 id="title">Keisaku<span class="kanji" lang="ja">警策</span></h1>
+    <p class="hero-lead">Project status, read from the work itself.</p>
+    <p class="hero-body">Keisaku gathers the history and session notes from your projects into one place. You can see which work needs attention and pick up where you left off.</p>
+    <div class="hero-actions"><a class="primary" href="#explorer">Explore the projects <span aria-hidden="true">↓</span></a><a class="text-action" href="#overview">How it works <span aria-hidden="true">↓</span></a></div>
+  </div>
+  <figure class="hero-plate">
+    <img src="./assets/plates.png" width="660" height="415" alt="An exploded drawing of a README, a Git history, and a session handoff stacked in register.">
+    <figcaption><b>Fig. 1</b><span>Sources for a project record</span></figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="wrap overview" id="overview" aria-labelledby="why-title">
+  <div>
+    <p class="eyebrow">Overview</p>
+    <h2 id="why-title">Picking up the work</h2>
+  </div>
+  <div class="prose">
+    <p>A commit can tell you what changed. To find out why you stopped, you may need the notes from your last session. Across several projects, deciding what to open next means piecing those records back together.</p>
+    <p>Andrew Todd Marcus built Keisaku after trying to keep a separate project board up to date. Closing a session already produces the handoff Keisaku needs. If the project changes on a later date, Keisaku flags that handoff for another look.</p>
+    <details class="build-note"><summary>How Keisaku builds a record</summary><p>Keisaku reads dependencies from the package manifest and change dates from Git. It saves those facts in a file called <code>.keisaku.json</code> in each repository. When Keisaku assembles the dashboard, it reads the latest handoff separately. A file watcher can rebuild the view when a handoff changes.</p></details>
+  </div>
+</section>
+
+<div class="explorer-band"><div class="wrap">{% include "explorer.njk" %}</div></div>
+
+<section class="wrap views" id="views" aria-labelledby="screen-title">
+  <div class="section-top">
+    <div><p class="eyebrow">The local application</p><h2 id="screen-title">Inside Keisaku</h2></div>
+    <p>The dashboard lets you scan across projects, then open the documents behind a single one. Both screenshots use three of the public repositories in the explorer.</p>
+  </div>
+  <div class="shots">
+    <figure><a class="image-open" href="./assets/projects-view.webp" aria-label="Enlarge the Projects view"><img loading="lazy" src="./assets/projects-view.webp" alt="Keisaku lists *, Actually, Sharibako, and m4Bookmaker. The next step for *, Actually reads “Nothing queued.”"><span aria-hidden="true">⤢</span></a><figcaption><span class="fig-no">Fig. 2</span><div><h3>The Projects view</h3><p>The m4Bookmaker repository has no public handoff, so Keisaku leaves its stage unset.</p></div></figcaption></figure>
+    <figure><a class="image-open" href="./assets/chain-view.webp" aria-label="Enlarge the Ho chain view"><img loading="lazy" src="./assets/chain-view.webp" alt="Sharibako’s pane lists its seed, system design, README, build plan, and State Memory above its first three Ho documents."><span aria-hidden="true">⤢</span></a><figcaption><span class="fig-no">Fig. 3</span><div><h3>The Ho chain</h3><p>Sharibako’s chain includes five project documents and 34 steps. Opening the pane puts the original design and the record of each step beside the project list.</p></div></figcaption></figure>
+  </div>
+  <p class="faces">The same records supply a command-line tool, a service that AI assistants can query, and a public catalog for <a href="https://sageframe.net">Sageframe’s map of the work&nbsp;↗</a>.</p>
+</section>
+
+<section class="ho-band" id="ho-system" aria-labelledby="ho-title"><div class="wrap ho-grid">
+  <div class="ho-text"><p class="eyebrow">The Ho System</p><h2 id="ho-title">What a session leaves behind</h2>
+    <p>In the Ho System, a <i>ho</i> is a bounded step of work. At the end of a session, the practitioner records what was completed, what comes next, any blocks, and the project’s stage. Keisaku reads those four fields from the project’s State Memory.</p>
+    <p>A project can use Keisaku without adopting Ho. Its files can still supply a description, dates, and dependencies. A missing handoff leaves the next step unknown.</p>
+    <a class="inline-link" href="https://hosystem.sageframe.net">Read about the Ho System <span aria-hidden="true">↗</span></a>
+  </div>
+  {% for p in catalog.projects %}{% if p.id == "star-actually" %}
+  <aside class="specimen" aria-label="Example of a session record"><div class="spec-head"><span class="file-icon" aria-hidden="true"></span> State Memory <span class="spec-kind">Condensed</span></div>
+    <h3>{{ p.name }}</h3>
+    <dl><dt>Completed</dt><dd>{{ p.last }}</dd><dt>Next</dt><dd>{{ p.next }}</dd><dt>Project lifecycle</dt><dd>{{ p.stage | capitalize }}</dd></dl>
+    {% for s in p.sources %}{% if s.label == "State summary" %}<a class="inline-link" href="{{ s.url }}">Read the original handoff <span aria-hidden="true">↗</span></a>{% endif %}{% endfor %}
+  </aside>{% endif %}{% endfor %}
+</div></section>
+</main>
+<footer class="footer"><div class="wrap foot-inner"><a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Keisaku</a><p>A project by <a href="https://atmarcus.net">Andrew Todd Marcus</a>.</p><a class="to-top" href="#top">Back to top ↑</a></div></footer>
+<dialog id="image-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title">Dashboard image</h2><button type="button" autofocus>Close ×</button></div><div class="image-scroll"><img alt=""></div></dialog>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<section class="kx" id="explorer" aria-labelledby="explorer-title">
+  <div class="kx-intro">
+    <h2 id="explorer-title">Project explorer</h2>
+    <p>Choose a project to see what its public files say about the work. Each record links to the revision it came from.</p>
+  </div>
+  <div class="kx-instrument">
+    <div class="kx-bar">
+      <span class="kx-bar-title"><span class="kx-stack" aria-hidden="true"></span>Public snapshot</span>
+      <time datetime="{{ catalog.asOf | escape }}">{{ catalog.asOf | escape }}</time>
+    </div>
+    <div class="kx-workspace">
+      <div class="kx-index">
+        <div class="kx-index-heading" id="kx-index-label">Projects <span>{{ catalog.projects | length }}</span></div>
+        <nav class="kx-index-links" aria-labelledby="kx-index-label">
+          {% for project in catalog.projects %}
+          <a class="kx-project" id="select-{{ project.id | escape }}" href="#record-{{ project.id | escape }}">
+            <span>{{ project.name | escape }}</span>
+            <span class="kx-project-arrow" aria-hidden="true">→</span>
+          </a>
+          {% endfor %}
+        </nav>
+        <div class="kx-small-select">
+          <label for="kx-choice">Project</label>
+          <select id="kx-choice">
+            {% for project in catalog.projects %}
+            <option value="record-{{ project.id | escape }}">{{ project.name | escape }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="kx-records">
+        {% for project in catalog.projects %}
+        <article class="kx-record" id="record-{{ project.id | escape }}" aria-labelledby="name-{{ project.id | escape }}">
+          <div class="kx-record-meta">{{ project.kind | escape }}</div>
+          <h3 id="name-{{ project.id | escape }}">{{ project.name | escape }}</h3>
+          <p class="kx-description">{{ project.description | escape }}</p>
+          <dl class="kx-facts">
+            {% if project.language %}
+            <div><dt>Language</dt><dd>{{ project.language | escape }}</dd></div>
+            {% endif %}
+            <div><dt>License</dt><dd>{{ project.license | default("Not recorded", true) | escape }}</dd></div>
+            <div><dt>Last project change</dt><dd><time datetime="{{ project.updated | escape }}">{{ project.updated | escape }}</time></dd></div>
+            <div><dt>Revision</dt><dd><a href="{{ project.repository | escape }}/commit/{{ project.revision | escape }}"><code>{{ project.revision | truncate(7, true, "") | escape }}</code></a></dd></div>
+          </dl>
+          <div class="kx-session">
+            <h4>Session record</h4>
+            {% if project.stage or project.last or project.next %}
+            <dl class="kx-session-fields">
+              {% if project.stage %}<div><dt>Project lifecycle</dt><dd>{{ project.stage | escape }}</dd></div>{% endif %}
+              {% if project.last %}<div><dt>Completed</dt><dd>{{ project.last | escape }}</dd></div>{% endif %}
+              {% if project.next %}<div><dt>Next</dt><dd>{{ project.next | escape }}</dd></div>{% endif %}
+            </dl>
+            {% if project.stateNote %}<p class="kx-note">{{ project.stateNote | escape }}</p>{% endif %}
+            {% else %}
+            <p>This snapshot has no public session record.</p>
+            {% endif %}
+          </div>
+          <details class="kx-sources">
+            <summary>Sources <span class="kx-source-count">({{ project.sources | length }})</span></summary>
+            <ul>
+              {% for source in project.sources %}
+              <li>
+                <a href="{{ source.url | escape }}">{{ source.label | escape }}<span aria-hidden="true"> ↗</span></a>
+                {% if "stage" in source.fields %}<span>Project lifecycle and session notes</span>
+                {% elif "description" in source.fields %}<span>Project description</span>
+                {% elif "language" in source.fields %}<span>Language</span>
+                {% elif "license" in source.fields %}<span>License terms</span>
+                {% elif "updated" in source.fields %}<span>Last project change</span>
+                {% elif "created" in source.fields %}<span>History begins {{ project.created | escape }}</span>
+                {% elif "stateNote" in source.fields %}<span>Release history</span>{% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </details>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

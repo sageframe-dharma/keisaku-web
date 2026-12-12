@@ -1,0 +1,69 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Keisaku source drawing</title>
+<style>*{margin:0}body{background:transparent}canvas{display:block;width:660px;height:415px}</style>
+<canvas id="drawing" width="1980" height="1245" aria-label="Three repository documents in an exploded isometric view"></canvas>
+<script>
+const c=document.getElementById('drawing').getContext('2d');
+c.scale(3,3);
+const ink='#a7d3c9', lit='#d7ece0', fine='#6eaca8', low='#3a7b7e', gold='#edbb7a';
+function line(points,color,width=1,dash=[]) {
+  c.save(); c.strokeStyle=color; c.lineWidth=width; c.setLineDash(dash); c.beginPath();
+  points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.stroke(); c.restore();
+}
+function face(points,fill,color,width=1) {
+  c.beginPath(); points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.closePath();
+  c.fillStyle=fill; c.fill(); c.lineWidth=width; c.strokeStyle=color; c.stroke();
+}
+function label(s,x,y,size,color,weight=400) {
+  c.font=weight+' '+size+'px Menlo, monospace'; c.fillStyle=color; c.fillText(s,x,y);
+}
+function dot(x,y,r,fill) { c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=fill;c.fill(); }
+const w=235,h=164;
+function pt(x,y,i) { return [312+x*.91-y*.94,13+x*.292+y*.49+i*91]; }
+function layer(i,fill,edge) {
+  const pp=(x,y)=>pt(x,y,i), corners=[pp(0,0),pp(w,0),pp(w,h),pp(0,h)];
+  const down=p=>[p[0],p[1]+6];
+  face([corners[3],corners[2],down(corners[2]),down(corners[3])],'#225257',edge,.8);
+  face([corners[2],corners[1],down(corners[1]),down(corners[2])],'#153f47',edge,.8);
+  line([down(corners[3]),down(corners[2]),down(corners[1])],fine,.6);
+  face(corners,fill,edge,1.4);
+  c.save();c.transform(.91,.292,-.94,.49,312,13+i*91);
+  line([[12,12],[w-12,12],[w-12,h-12],[12,h-12],[12,12]],low,.9);
+  if (i===0) {
+    label('README.md',24,42,16,lit,600); line([[24,54],[209,54]],fine,1.5);
+    [158,175,134,171,112].forEach((len,j)=>{line([[25,75+j*12],[25+len,75+j*12]],j===0?ink:fine,j===0?3:2);});
+    for(let n=0;n<10;n++) line([[179+n*2.7,29],[179+n*2.7,42]],fine,.8);
+  } else if(i===1) {
+    label('git log',24,41,16,lit,600);
+    line([[27,76],[201,76]],ink,2);line([[55,76],[77,106],[123,106],[144,76]],gold,2.1);
+    for(const x of [28,54,101,145,197]) dot(x,76,4.5,ink);
+    for(const x of [77,119]) dot(x,106,4,gold);
+    line([[26,131],[199,131]],low,1);
+  } else {
+    label('STATE-SUMMARY',23,40,14,lit,600);
+    ['COMPLETED','NEXT','BLOCKS','LIFECYCLE'].forEach((s,j)=>{
+      label(s,24,66+j*21,9.5,j===1?gold:ink);
+      line([[96,62+j*21],[193-(j%3)*15,62+j*21]],fine,2.2);
+    });
+  }
+  c.restore();
+}
+for(const [x,y] of [[0,0],[w,0],[w,h],[0,h]]) {
+  const a=pt(x,y,0),b=pt(x,y,2);line([[a[0],a[1]-10],[b[0],b[1]+25]],low,.85,[3,5]);
+}
+for(const i of [2,1,0]) layer(i,['#26575d','#1e5055','#20494f'][i],i===0?lit:ink);
+function leader(point,endX,y,s,right=true) {
+ const [x0,y0]=point,dir=right?1:-1;
+ const bend=x0+17*dir;
+ line([[x0,y0],[bend,y],[endX,y]],fine,.95);
+ dot(x0,y0,2.5,gold);
+ label(s,right?endX-s.length*6.65:endX,y-8,11,lit);
+}
+leader(pt(225,10,0),647,50,'Project description');
+leader(pt(2,151,1),16,169,'Git history',false);
+leader(pt(224,26,2),647,261,'Session handoff');
+for (const [x,y] of [[25,23],[645,18],[25,369],[645,369]]) {
+ line([[x-4,y],[x+4,y]],fine,.7); line([[x,y-4],[x,y+4]],fine,.7);
+}
+</script>

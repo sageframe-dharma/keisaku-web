@@ -1,0 +1,284 @@
+{
+  "asOf": "2026-12-11",
+  "projects": [
+    {
+      "id": "palana",
+      "name": "pālana",
+      "kind": "File manager",
+      "description": "A two-pane Mac file manager for moving files between your computer and servers. Before a transfer, it shows which machine will copy the data and which command it will run.",
+      "repository": "https://github.com/sageframe-no-kaji/palana",
+      "revision": "4b09bbb71c344eecf12b7776242b92a9ec60ea64",
+      "created": "2026-03-22",
+      "updated": "2026-11-22",
+      "language": "Swift",
+      "techStack": "Swift",
+      "license": "GPL-3.0",
+      "stage": "beta",
+      "last": "The maintainer merged the source changes and documented an intermittent freeze when dragging a row.",
+      "next": "Resume work on the main branch. Issue #4 tracks the drag freeze.",
+      "stateNote": "The November 17 session summary lists beta. A November 22 entry in the same file records the 1.0.1 release outside the summary format Keisaku reads.",
+      "sources": [
+        {
+          "label": "README",
+          "url": "https://github.com/sageframe-no-kaji/palana/blob/4b09bbb71c344eecf12b7776242b92a9ec60ea64/README.md",
+          "fields": ["name", "kind", "description"]
+        },
+        {
+          "label": "Package.swift",
+          "url": "https://github.com/sageframe-no-kaji/palana/blob/4b09bbb71c344eecf12b7776242b92a9ec60ea64/Package.swift",
+          "fields": ["language", "techStack"]
+        },
+        {
+          "label": "LICENSE",
+          "url": "https://github.com/sageframe-no-kaji/palana/blob/4b09bbb71c344eecf12b7776242b92a9ec60ea64/LICENSE",
+          "fields": ["license"]
+        },
+        {
+          "label": "Commit",
+          "url": "https://github.com/sageframe-no-kaji/palana/commit/03d232f61e871ca4bfb00191a58c9555858c8506",
+          "fields": ["updated"]
+        },
+        {
+          "label": "First commit",
+          "url": "https://github.com/sageframe-no-kaji/palana/commit/65d1db97d3d7a27529f991339e35e4437f86bba7",
+          "fields": ["created"]
+        },
+        {
+          "label": "State summary",
+          "url": "https://github.com/sageframe-no-kaji/palana/blob/4b09bbb71c344eecf12b7776242b92a9ec60ea64/ho-process/kamae-6-palana-state-memory.md#L379-L425",
+          "fields": ["stage", "last", "next"]
+        },
+        {
+          "label": "Version 1.0.1",
+          "url": "https://github.com/sageframe-no-kaji/palana/blob/4b09bbb71c344eecf12b7776242b92a9ec60ea64/ho-process/kamae-6-palana-state-memory.md#L19-L86",
+          "fields": ["stateNote"]
+        }
+      ]
+    },
+    {
+      "id": "m4bmaker",
+      "name": "m4Bookmaker",
+      "kind": "Audiobook editor",
+      "description": "m4Bookmaker turns a folder of audio files into one M4B audiobook. It takes chapter names from the filenames and lets you edit them before conversion.",
+      "repository": "https://github.com/sageframe-no-kaji/m4bmaker",
+      "revision": "003cd82a9db633086b51188f97eea57c6f9f6c51",
+      "created": "2026-03-08",
+      "updated": "2026-08-27",
+      "language": "Python",
+      "techStack": "Python (mutagen, natsort, platformdirs)",
+      "license": "GPL-3.0",
+      "stage": null,
+      "last": null,
+      "next": null,
+      "stateNote": null,
+      "sources": [
+        {
+          "label": "README",
+          "url": "https://github.com/sageframe-no-kaji/m4bmaker/blob/003cd82a9db633086b51188f97eea57c6f9f6c51/README.md",
+          "fields": ["name", "kind", "description"]
+        },
+        {
+          "label": "pyproject.toml",
+          "url": "https://github.com/sageframe-no-kaji/m4bmaker/blob/003cd82a9db633086b51188f97eea57c6f9f6c51/pyproject.toml",
+          "fields": ["language", "techStack"]
+        },
+        {
+          "label": "LICENSE",
+          "url": "https://github.com/sageframe-no-kaji/m4bmaker/blob/003cd82a9db633086b51188f97eea57c6f9f6c51/LICENSE",
+          "fields": ["license"]
+        },
+        {
+          "label": "Commit",
+          "url": "https://github.com/sageframe-no-kaji/m4bmaker/commit/003cd82a9db633086b51188f97eea57c6f9f6c51",
+          "fields": ["updated"]
+        },
+        {
+          "label": "First commit",
+          "url": "https://github.com/sageframe-no-kaji/m4bmaker/commit/f9e713ce9cd7003e5d32b2dec0433bb914ccd0c2",
+          "fields": ["created"]
+        }
+      ]
+    },
+    {
+      "id": "ho-system",
+      "name": "The Ho System",
+      "kind": "Development methodology",
+      "description": "The Ho System organizes software development with AI into bounded steps called hos. The practitioner designs the system and reviews the result of each step.",
+      "repository": "https://github.com/sageframe-no-kaji/ho-system",
+      "revision": "96be73398467d7bde8d5eac398cc51506a3a8125",
+      "created": "2026-02-09",
+      "updated": "2026-12-10",
+      "language": null,
+      "techStack": null,
+      "license": "CC BY-NC-ND 4.0",
+      "stage": null,
+      "last": null,
+      "next": null,
+      "stateNote": null,
+      "sources": [
+        {
+          "label": "README",
+          "url": "https://github.com/sageframe-no-kaji/ho-system/blob/96be73398467d7bde8d5eac398cc51506a3a8125/README.md",
+          "fields": ["name", "kind", "description"]
+        },
+        {
+          "label": "LICENSE",
+          "url": "https://github.com/sageframe-no-kaji/ho-system/blob/96be73398467d7bde8d5eac398cc51506a3a8125/LICENSE",
+          "fields": ["license"]
+        },
+        {
+          "label": "Commit",
+          "url": "https://github.com/sageframe-no-kaji/ho-system/commit/0369f086fe3f57180bdbce4fff53417eed9ff893",
+          "fields": ["updated"]
+        },
+        {
+          "label": "First commit",
+          "url": "https://github.com/sageframe-no-kaji/ho-system/commit/fa96eb63f0d161d5c26a3e6147b597ef0a40b944",
+          "fields": ["created"]
+        }
+      ]
+    },
+    {
+      "id": "star-actually",
+      "name": "*, Actually",
+      "kind": "Guide engine",
+      "description": "The engine builds navigable guides from linked Markdown files. The SSH, ZFS and Ho System guides use the same engine with different source material.",
+      "repository": "https://github.com/sageframe-no-kaji/star-actually",
+      "revision": "8bdf607ab593601905afc73a3c5223ed4485fdaa",
+      "created": "2026-07-08",
+      "updated": "2026-11-18",
+      "language": "Python",
+      "techStack": "Python (pyyaml, markdown-it-py, jinja2)",
+      "license": "MIT (engine code)",
+      "stage": "production",
+      "last": "Version 0.5.1 shipped to the SSH, ZFS and Ho System guides. Keys that do nothing on a page now appear dimmed.",
+      "next": "No engine feature work was queued.",
+      "stateNote": null,
+      "sources": [
+        {
+          "label": "README",
+          "url": "https://github.com/sageframe-no-kaji/star-actually/blob/8bdf607ab593601905afc73a3c5223ed4485fdaa/README.md",
+          "fields": ["name", "kind", "description"]
+        },
+        {
+          "label": "pyproject.toml",
+          "url": "https://github.com/sageframe-no-kaji/star-actually/blob/8bdf607ab593601905afc73a3c5223ed4485fdaa/pyproject.toml",
+          "fields": ["language", "techStack"]
+        },
+        {
+          "label": "LICENSE",
+          "url": "https://github.com/sageframe-no-kaji/star-actually/blob/8bdf607ab593601905afc73a3c5223ed4485fdaa/LICENSE",
+          "fields": ["license"]
+        },
+        {
+          "label": "Commit",
+          "url": "https://github.com/sageframe-no-kaji/star-actually/commit/bc503f6d89b7dc4b0d42fbf885655c21fb19b4d5",
+          "fields": ["updated"]
+        },
+        {
+          "label": "First commit",
+          "url": "https://github.com/sageframe-no-kaji/star-actually/commit/b853435a4655698c1f9c54eada12bdb79680ed83",
+          "fields": ["created"]
+        },
+        {
+          "label": "State summary",
+          "url": "https://github.com/sageframe-no-kaji/star-actually/blob/8bdf607ab593601905afc73a3c5223ed4485fdaa/ho-process/kamae-6-star-actually-state-memory.md#L9-L42",
+          "fields": ["stage", "last", "next", "description"]
+        }
+      ]
+    },
+    {
+      "id": "sharibako",
+      "name": "Sharibako",
+      "kind": "Secrets manager",
+      "description": "A Mac app and command-line tool for storing credentials by project and machine. It keeps them in an encrypted local vault and writes selected values into a project’s environment file.",
+      "repository": "https://github.com/sageframe-no-kaji/sharibako",
+      "revision": "fe60bd55574eebf8b90d5f31361a4b3860e99737",
+      "created": "2026-06-30",
+      "updated": "2026-11-05",
+      "language": "Swift",
+      "techStack": "Swift",
+      "license": "GPL-3.0",
+      "stage": "dev",
+      "last": "The first-run setup and credential import screens merged into the main branch.",
+      "next": "Try the proposed project and credential review screens against three everyday tasks.",
+      "stateNote": null,
+      "sources": [
+        {
+          "label": "README",
+          "url": "https://github.com/sageframe-no-kaji/sharibako/blob/fe60bd55574eebf8b90d5f31361a4b3860e99737/README.md",
+          "fields": ["name", "kind", "description"]
+        },
+        {
+          "label": "Package.swift",
+          "url": "https://github.com/sageframe-no-kaji/sharibako/blob/fe60bd55574eebf8b90d5f31361a4b3860e99737/Package.swift",
+          "fields": ["language", "techStack"]
+        },
+        {
+          "label": "LICENSE",
+          "url": "https://github.com/sageframe-no-kaji/sharibako/blob/fe60bd55574eebf8b90d5f31361a4b3860e99737/LICENSE",
+          "fields": ["license"]
+        },
+        {
+          "label": "Commit",
+          "url": "https://github.com/sageframe-no-kaji/sharibako/commit/cc35d53b555b35e919aec89d8fcd08883f860256",
+          "fields": ["updated"]
+        },
+        {
+          "label": "First commit",
+          "url": "https://github.com/sageframe-no-kaji/sharibako/commit/e39f376b01e9c3ba69f89e19f38d2dddc56651c2",
+          "fields": ["created"]
+        },
+        {
+          "label": "State summary",
+          "url": "https://github.com/sageframe-no-kaji/sharibako/blob/fe60bd55574eebf8b90d5f31361a4b3860e99737/ho-process/kamae-6-sharibako-state-memory.md#L15-L19",
+          "fields": ["stage", "last", "next"]
+        }
+      ]
+    },
+    {
+      "id": "hitoiki",
+      "name": "Hitoiki",
+      "kind": "Command runner",
+      "description": "Hitoiki opens a floating panel on a Mac for one shell command. You can run the command on the Mac or over SSH and read the output in the panel.",
+      "repository": "https://github.com/sageframe-no-kaji/hitoiki",
+      "revision": "a5cf2d0e12d41b47ba71001752a175dbd0970363",
+      "created": "2026-10-25",
+      "updated": "2026-11-21",
+      "language": "Swift",
+      "techStack": "Swift",
+      "license": "MIT",
+      "stage": null,
+      "last": null,
+      "next": null,
+      "stateNote": null,
+      "sources": [
+        {
+          "label": "README",
+          "url": "https://github.com/sageframe-no-kaji/hitoiki/blob/a5cf2d0e12d41b47ba71001752a175dbd0970363/README.md",
+          "fields": ["name", "kind", "description"]
+        },
+        {
+          "label": "Package.swift",
+          "url": "https://github.com/sageframe-no-kaji/hitoiki/blob/a5cf2d0e12d41b47ba71001752a175dbd0970363/Package.swift",
+          "fields": ["language", "techStack"]
+        },
+        {
+          "label": "LICENSE",
+          "url": "https://github.com/sageframe-no-kaji/hitoiki/blob/a5cf2d0e12d41b47ba71001752a175dbd0970363/LICENSE",
+          "fields": ["license"]
+        },
+        {
+          "label": "Commit",
+          "url": "https://github.com/sageframe-no-kaji/hitoiki/commit/0134a3556513948693cc9b2dc661324a2c6e519e",
+          "fields": ["updated"]
+        },
+        {
+          "label": "First commit",
+          "url": "https://github.com/sageframe-no-kaji/hitoiki/commit/ee95ee71f25877574df7302f5e88e8908e6458eb",
+          "fields": ["created"]
+        }
+      ]
+    }
+  ]
+}
